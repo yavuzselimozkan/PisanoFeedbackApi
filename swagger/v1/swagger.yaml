@@ -1,0 +1,122 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/feedbacks":
+    get:
+      summary: Listeleme ve Filtreleme
+      tags:
+      - Feedbacks
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: new, reviewed, archived
+        schema:
+          type: string
+      - name: channel
+        in: query
+        required: false
+        description: web, mobile, email, sms
+        schema:
+          type: string
+      - name: rating
+        in: query
+        required: false
+        description: 1-5 arası
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: feedbacks found
+    post:
+      summary: Yeni Feedback Oluşturma
+      tags:
+      - Feedbacks
+      parameters: []
+      responses:
+        '201':
+          description: feedback created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_name:
+                  type: string
+                  example: Yavuz Selim Özkan
+                email:
+                  type: string
+                  example: yavuz@example.com
+                channel:
+                  type: string
+                  example: web
+                rating:
+                  type: integer
+                  example: 5
+                comment:
+                  type: string
+                  example: Harika bir platform, çok beğendim.
+                status:
+                  type: string
+                  example: new
+              required:
+              - customer_name
+              - channel
+              - rating
+              - comment
+  "/feedbacks/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: Feedback Id
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Feedback Detayı Getirme
+      tags:
+      - Feedbacks
+      responses:
+        '200':
+          description: feedback found
+        '404':
+          description: feedback not found
+    patch:
+      summary: Feedback Güncelleme
+      tags:
+      - Feedbacks
+      parameters: []
+      responses:
+        '200':
+          description: feedback updated
+        '404':
+          description: feedback not found
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: reviewed
+    delete:
+      summary: Feedback Silme
+      tags:
+      - Feedbacks
+      responses:
+        '204':
+          description: feedback deleted
+        '404':
+          description: feedback not found
+servers:
+- url: http://localhost:3000
+  description: Local server
