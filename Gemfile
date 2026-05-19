@@ -33,7 +33,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
-# gem "rack-cors"
+gem "rack-cors"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -45,9 +45,20 @@ group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
 
+  gem "rubocop", require: false
+
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
 
 gem "dotenv-rails", "~> 3.2", groups: [ :development, :test ]
 gem "fiddle"
+
+gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
+
+gem "rswag-api", "~> 2.17"
+gem "rswag-ui", "~> 2.17"
+
+gem "rswag-specs", "~> 2.17", groups: [ :development, :test ]
+
+gem "blueprinter"
