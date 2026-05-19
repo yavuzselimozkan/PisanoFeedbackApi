@@ -1,6 +1,9 @@
 class CreateFeedbacks < ActiveRecord::Migration[7.1]
     def change
-      create_table :feedbacks do |t|
+      # Postgre SQL'in uuid üretme özelliğini açıyoruz
+      enable_extension 'pgcrypto' unless extension_enabled?('pgcrypto')
+
+      create_table :feedbacks, id: :uuid do |t|
         t.string :customer_name, null: false
         t.string :email
         t.string :channel, null: false

@@ -13,8 +13,9 @@
 ActiveRecord::Schema[8.1].define(version: 202605181430) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pgcrypto"
 
-  create_table "feedbacks", force: :cascade do |t|
+  create_table "feedbacks", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "channel", null: false
     t.text "comment", null: false
     t.datetime "created_at", null: false
