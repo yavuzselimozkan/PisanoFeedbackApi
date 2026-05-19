@@ -8,7 +8,7 @@ class FeedbackService
       # Gelen parametrelere göre filtreleri zincirliyoruz
       feedbacks = feedbacks.where(status: filters[:status]) if filters[:status].present?
       feedbacks = feedbacks.where(channel: filters[:channel]) if filters[:channel].present?
-      feedbacks = feedbacks.where(rating: filters[:rating]) if filter[:rating].present?
+      feedbacks = feedbacks.where(rating: filters[:rating]) if filters[:rating].present?
 
       feedbacks
     end
@@ -17,35 +17,28 @@ class FeedbackService
     def self.create(params)
       feedback = Feedback.new(params)
 
-      if feedback.save
-        { success: true, data: feedback   }
-      else
-        { success: false, errors: feedback.errors.full_message }
-      end
+      # save! başarısız olursa RecordInvalid fırlatır, ApplicationController yakalar.
+      feedback.save!
+      feedback
     end
 
     # GetById
-    def self.find(id)
-      Feedback.find_by(id: id)
+    def self.find_record(id)
+      # find_by başarısız olursa nil döner. find ile aramamız lazım, bulamazsa RecordNotFound fırlatır.
+      Feedback.find(id)
     end
 
     # Update
     def self.update(id, params)
-      feedback = find(id)
-
-      if feedback.update(params)
-        { success: true, data: feedback }
-      else
-        { success: false, data: feedback.errors.full_messages }
-      end
+      feedback = find_record(id)
+      feedback.update!(params)
+      feedback
     end
 
     # Delete
     def self.delete(id)
-      feedback = find(id)
-      return false unless feedback
-
-      feedback.destroy
+      feedback = find_record(id)
+      feedback.destroy!
       true
     end
 end
