@@ -66,6 +66,11 @@ RSpec.describe 'Feedbacks API', type: :request do
       parameter name: :feedback, in: :body, schema: {
         type: :object,
         properties: {
+          customer_name: { type: :string, example: 'Yavuz Selim Özkan' },
+          email: { type: :string, example: 'yavuz@example.com' },
+          channel: { type: :string, example: 'web' },
+          rating: { type: :integer, example: 5 },
+          comment: { type: :string, example: 'Harika bir platform, çok beğendim.' },
           status: { type: :string, example: 'reviewed' }
         }
       }
